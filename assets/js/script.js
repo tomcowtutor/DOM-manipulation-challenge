@@ -1,17 +1,28 @@
 // Select DOM elements
-const input = 
-const addBtn = 
-const list = 
+const input = document.querySelector("#itemInput");
+const addBtn = document.querySelector("#addBtn");
+const list = document.querySelector("#list");
+
+// Disable the button when input is empty or contains just spaces
+input.addEventListener("keyup", function () {
+  addBtn.disabled = this.value.trim() === "";
+});
 
 // Add event listener for button click
+addBtn.addEventListener("click", function () {
+  const inputValue = input.value;
 
-  if (text !== '') {
+  if (inputValue !== "") {
     // 1️. Create new <li>
+    const li = document.createElement("li");
+    li.innerText = inputValue;
 
     // 2️. Append to <ul>
+    list.append(li);
 
     // 3️. Clear input
-
+    input.value = "";
   } else {
-    alert('Please enter a valid item!');
-  };
+    alert("Please enter a valid item!");
+  }
+});
